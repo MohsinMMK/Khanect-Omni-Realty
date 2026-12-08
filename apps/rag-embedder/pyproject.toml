@@ -30,6 +30,7 @@ packages = ["src/rag_embedder_service"]
 constraint-dependencies = [
   "anyio>=4.14.2,<5",
   "fsspec>=2026.6.0,<2027",
-  "pillow>=12.3.0,<13",
+  "filelock>=4.3.0,<5",
+  "pillow>=13.0.0,<14",
   "urllib3>=2.8.0,<3",
 ]

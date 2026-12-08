@@ -36,6 +36,6 @@
     "globals": "^17",
     "typescript": "~6",
     "typescript-eslint": "^8.61.1",
-    "vite": "^8"
+    "vite": "^8.1.6"
   }
 }
