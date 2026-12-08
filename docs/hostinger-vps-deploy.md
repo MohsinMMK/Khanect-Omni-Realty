@@ -41,7 +41,7 @@ The database stores vectors in dimension-specific columns (`embedding` 1024, `em
    ```bash
    git clone https://github.com/MohsinMMK/Khanect-Omni-Realty.git
    cd Khanect-Omni-Realty
-   git checkout codex/production-website-chatbot-platform
+   git checkout main
    ```
 
 ## Phase 2 — Configure environment
@@ -109,7 +109,7 @@ Same as [production-deploy.md](./production-deploy.md#rollout-order): migrate �
 
 ## End-to-end automation (GitHub Actions)
 
-Push to `codex/production-website-chatbot-platform` triggers:
+Push to `main` triggers:
 
 1. **verify** — `pnpm test` + `pnpm check:compose` on GitHub
 2. **deploy** — SSH to VPS → `git pull` → `./scripts/deploy-vps.sh`
@@ -123,7 +123,7 @@ Workflow: `.github/workflows/deploy-production.yml`
 ssh root@YOUR_VPS_IP
 git clone git@github.com:MohsinMMK/Khanect-Omni-Realty.git /opt/khanect-omni-realty
 cd /opt/khanect-omni-realty
-git checkout codex/production-website-chatbot-platform
+git checkout main
 ./scripts/vps-bootstrap.sh
 ```
 
