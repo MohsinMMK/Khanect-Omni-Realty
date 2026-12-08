@@ -4,7 +4,7 @@
 set -euo pipefail
 
 REPO_URL="${REPO_URL:-git@github.com:MohsinMMK/Khanect-Omni-Realty.git}"
-DEPLOY_BRANCH="${DEPLOY_BRANCH:-codex/production-website-chatbot-platform}"
+DEPLOY_BRANCH="${DEPLOY_BRANCH:-main}"
 DEPLOY_PATH="${DEPLOY_PATH:-/opt/khanect-omni-realty}"
 DEPLOY_KEY_PATH="${DEPLOY_KEY_PATH:-/root/.ssh/khanect_deploy_key}"
 GITHUB_ACTIONS_PUBKEY="${GITHUB_ACTIONS_PUBKEY:-}"
