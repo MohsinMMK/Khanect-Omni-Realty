@@ -1,4 +1,9 @@
-name: Deploy production
+name: Verify
+
+# Production no longer deploys from this workflow. Since July 2026 the
+# omni-realty stack is run from MohsinMMK/Khanect-VPS-Infra
+# (stacks/omni-realty), and SSH on the VPS only listens on Tailscale, which
+# GitHub-hosted runners cannot reach.
 
 on:
   push:
@@ -7,7 +12,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: production-deploy
+  group: verify-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -33,42 +38,3 @@ jobs:
 
       - name: Validate compose files
         run: pnpm check:compose
-
-  deploy:
-    needs: verify
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-    environment: production
-    steps:
-      - name: Deploy on VPS over SSH
-        uses: appleboy/ssh-action@v1.2.2
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          command_timeout: 30m
-          script: |
-            set -euo pipefail
-            cd "${{ secrets.VPS_DEPLOY_PATH }}"
-            export GIT_SSH_COMMAND="ssh -i ~/.ssh/khanect_deploy_key -o StrictHostKeyChecking=accept-new"
-            git fetch origin
-            git reset --hard origin/main
-            ./scripts/deploy-vps.sh
-
-      - name: External health check
-        env:
-          HEALTH_URL: ${{ secrets.DEPLOY_HEALTH_URL }}
-        run: |
-          if [ -z "$HEALTH_URL" ]; then
-            echo "DEPLOY_HEALTH_URL not set; skipping external health check."
-            exit 0
-          fi
-          for _ in $(seq 1 24); do
-            if curl -fsS "$HEALTH_URL"; then
-              echo "External health check passed."
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "External health check failed for $HEALTH_URL" >&2
-          exit 1

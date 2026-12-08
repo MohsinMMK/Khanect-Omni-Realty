@@ -1,5 +1,10 @@
 # Hostinger VPS deploy (8 GB optimized)
 
+> **Superseded (July 2026).** Production now runs from the `omni-realty` stack in
+> [MohsinMMK/Khanect-VPS-Infra](https://github.com/MohsinMMK/Khanect-VPS-Infra) at
+> `/srv/khanect/stacks/omni-realty`, with SSH reachable only over Tailscale. The
+> GitHub push-to-deploy flow below no longer runs; the `Verify` workflow only tests.
+
 Slim Docker Compose production stack for Khanect Omni Realty on a Hostinger KVM VPS. Targets **~3–4 GB RAM** used with headroom for spikes.
 
 Official Hostinger Docker VPS guide: [How to use the Docker VPS template](https://www.hostinger.com/support/8306612-how-to-use-the-docker-vps-template-at-hostinger/).
