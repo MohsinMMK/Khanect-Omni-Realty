@@ -3,7 +3,7 @@ name: Deploy production
 on:
   push:
     branches:
-      - codex/production-website-chatbot-platform
+      - main
   workflow_dispatch:
 
 concurrency:
@@ -37,7 +37,7 @@ jobs:
   deploy:
     needs: verify
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/codex/production-website-chatbot-platform'
+    if: github.ref == 'refs/heads/main'
     environment: production
     steps:
       - name: Deploy on VPS over SSH
@@ -52,7 +52,7 @@ jobs:
             cd "${{ secrets.VPS_DEPLOY_PATH }}"
             export GIT_SSH_COMMAND="ssh -i ~/.ssh/khanect_deploy_key -o StrictHostKeyChecking=accept-new"
             git fetch origin
-            git reset --hard origin/codex/production-website-chatbot-platform
+            git reset --hard origin/main
             ./scripts/deploy-vps.sh
 
       - name: External health check
